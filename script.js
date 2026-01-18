@@ -12,7 +12,6 @@ function generateGrid(size) {
             const cell = document.createElement("div");
             cell.id =  `cell ${i} ${j}`;
             cell.className =  "cell";
-            cell.textContent = `${i},${j}`;
             row.appendChild(cell);
         }
     }
