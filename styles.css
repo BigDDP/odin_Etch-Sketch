@@ -2,12 +2,15 @@ html,
 body {
     height: 100%;
     width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 #gridContainer {
     display: flex;
     flex-direction: column;
     text-align: center;
+    padding: 20px 24px;
 }
 .row {
     display: flex;
@@ -27,4 +30,14 @@ body {
 
 .cell:hover {
     background-color: green; 
+}
+
+.container {
+    padding: 20px 24px;
+}
+
+#modBtn {
+    margin: auto;
+    height: 48px;
+    width: 30%;
 }
