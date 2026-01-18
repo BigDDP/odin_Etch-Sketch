@@ -20,25 +20,43 @@ function generateGrid(size) {
     // Pixelated Hover
     const cells = document.querySelectorAll(".cell")
 
-    cells.forEach( cell => {
+    cells.forEach(cell => {
+        cell.dataset.opacity = "0";
+        cell.dataset.fading = "0";
+
         cell.addEventListener("mouseover", () => {
-            let opacity = 1;
+            let o = Number(cell.dataset.opacity);
+
+            if (o >= 1 || cell.dataset.fading === "1") return;
+
+            cell.dataset.fading = "1";
 
             function fade() {
-                opacity = opacity - 0.1;
-                
-                if (opacity <= 0 ) return; 
+            o += 0.1;
 
-                cell.style.backgroundColor = `rgba(0, 128, 0, ${opacity})`;
+            if (o >= 1) {
+                o = 1;
+                cell.dataset.opacity = "1";
+                cell.dataset.fading = "0";
+                cell.style.backgroundColor = "rgba(0, 0, 0, 1)";
+                return;
+            }
 
-                setTimeout(fade, 100);
+            cell.dataset.opacity = String(o);
+
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+
+            cell.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${o})`;
+
+            setTimeout(fade, 100);
             }
 
             fade();
-        })
-    })
-
-}
+        });
+        });
+    }
 
 generateGrid(16);
 
