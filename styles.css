@@ -9,10 +9,22 @@ body {
     flex-direction: column;
     text-align: center;
 }
-#gridContainer div{
+.row {
     display: flex;
     flex-direction: row;
     height: 30px;
+    width: auto;
+    justify-content: space-between;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
     border: 1px solid blue;
     background-color: pink;
+    width: 100%;
+}
+
+.cell:hover {
+    background-color: green; 
 }
