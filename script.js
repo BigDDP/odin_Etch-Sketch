@@ -1,3 +1,4 @@
+// Generate Grid.
 const container = document.querySelector("#gridContainer")
 
 function generateGrid() {
@@ -18,3 +19,26 @@ function generateGrid() {
 }
 
 generateGrid();
+
+// Pixelated Hover
+const cells = document.querySelectorAll(".cell")
+
+cells.forEach( cell => {
+    cell.addEventListener("mouseover", () => {
+        let opacity = 1;
+
+        function fade() {
+            opacity = opacity - 0.1;
+            
+            if (opacity <= 0 ) return; 
+
+            cell.style.backgroundColor = `rgba(0, 128, 0, ${opacity})`;
+
+            setTimeout(fade, 100);
+        }
+
+        fade();
+    })
+})
+
+
